@@ -5,8 +5,8 @@ node_modules/
 browser_profile/
 
 # Debug output
-debug-serp.html
-debug-fetch.html
+debug-*.html
+debug-*.json
 
 # Environment
 .env
