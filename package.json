@@ -1,0 +1,24 @@
+{
+  "name": "google-search-node-for-agent",
+  "version": "1.0.0",
+  "description": "A resilient Google search CLI tool using Puppeteer with bot-evasion techniques.",
+  "main": "search.js",
+  "type": "module",
+  "scripts": {
+    "search": "node search.js",
+    "mcp": "node mcp-server.js"
+  },
+  "bin": {
+    "google-search-mcp": "./mcp-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "ghost-cursor": "^1.4.2",
+    "puppeteer": "^24.39.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
