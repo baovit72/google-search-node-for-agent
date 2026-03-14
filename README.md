@@ -108,13 +108,67 @@ Add to your MCP configuration (e.g. `~/.claude.json`):
 
 Then restart Claude Code. The `google_search` tool will be available to any model in your session.
 
+### Fetch a page (SPA-friendly)
+
+Renders a URL in a real browser and returns its content — useful for React, Vue, Angular and any other JS-driven page that returns nothing to a plain `curl`.
+
+```bash
+node fetch.js <url> [--extract markdown|text|html] [--wait-for <selector>] [--scroll] [--proxy <url>] [--debug]
+```
+
+| Flag | Description |
+|------|-------------|
+| `--extract` | Output format: `markdown` (default), `text`, or `html` |
+| `--wait-for <selector>` | Wait for a CSS selector before extracting — the most reliable SPA readiness signal (e.g. `"#app-root"`, `".product-list"`) |
+| `--scroll` | Scroll the full page to trigger lazy-loaded images, infinite scroll sections, and deferred JS bundles |
+| `--proxy <url>` | Route traffic through a proxy |
+| `--debug` | Save raw HTML to `debug-fetch.html` |
+
+**Examples**
+
+```bash
+# Fetch a regular page as Markdown
+node fetch.js https://example.com
+
+# Fetch a React/Vue SPA — wait for the app shell, then scroll for lazy content
+node fetch.js https://spa.example.com --wait-for "#root" --scroll
+
+# Get the raw HTML of a page
+node fetch.js https://example.com --extract html
+
+# Just the plain text, no markup
+node fetch.js https://example.com --extract text
+```
+
+**Output**
+
+```json
+{
+  "url": "https://example.com/",
+  "title": "Example Domain",
+  "content": "# Example Domain\n\nThis domain is for use in illustrative examples..."
+}
+```
+
+#### MCP tool: `fetch_page`
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `url` | string (URL) | yes | — | The URL to fetch |
+| `extract` | `markdown`\|`text`\|`html` | no | `markdown` | Output format |
+| `wait_for` | string | no | — | CSS selector to wait for (SPA readiness signal) |
+| `scroll` | boolean | no | `false` | Scroll page before extracting |
+| `proxy` | string (URL) | no | — | Proxy URL |
+
 ## Project structure
 
 ```
 ├── lib/
-│   └── searcher.js      Core browser/search logic (shared by CLI and MCP server)
-├── search.js            CLI entry point
-├── mcp-server.js        MCP server entry point
+│   ├── searcher.js      Google search logic (shared by search CLI and MCP server)
+│   └── fetcher.js       Page fetch/render logic (shared by fetch CLI and MCP server)
+├── search.js            Search CLI entry point
+├── fetch.js             Fetch CLI entry point
+├── mcp-server.js        MCP server — exposes google_search and fetch_page tools
 ├── browser_profile/     Persistent Chromium profile (created on first run, gitignored)
 └── package.json
 ```

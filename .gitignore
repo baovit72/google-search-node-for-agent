@@ -6,6 +6,7 @@ browser_profile/
 
 # Debug output
 debug-serp.html
+debug-fetch.html
 
 # Environment
 .env

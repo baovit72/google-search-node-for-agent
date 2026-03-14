@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "search": "node search.js",
+    "fetch": "node fetch.js",
     "mcp": "node mcp-server.js"
   },
   "bin": {
